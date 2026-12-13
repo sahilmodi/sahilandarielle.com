@@ -4,3 +4,5 @@ CLAUDE.md
 /.wrangler/
 /dist/
 /node_modules/
+*.csv
+*.xlsx
