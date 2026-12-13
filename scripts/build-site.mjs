@@ -1,9 +1,10 @@
-import { cpSync, lstatSync, mkdirSync, rmSync } from 'node:fs';
-import { basename, extname } from 'node:path';
+import { cpSync, lstatSync, mkdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
+import { basename, extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Publish only the website. Keep tooling, local files and GitHub Pages settings out.
-const root = new URL('../', import.meta.url);
-const output = new URL('dist/', root);
+const root = fileURLToPath(new URL('../', import.meta.url));
+const output = join(root, 'dist');
 const publicPaths = [
   'index.html', 'engagement', 'save-the-date', 'wedding', 'rsvp', 'LICENSE.txt',
   'images', 'assets/css', 'assets/js', 'assets/webfonts',
@@ -17,11 +18,25 @@ function isPublicFile(source) {
   return file.isDirectory() || !['.csv', '.xlsx'].includes(extname(source).toLowerCase());
 }
 
-rmSync(output, { recursive: true, force: true });
-mkdirSync(output);
-for (const path of publicPaths) {
-  cpSync(new URL(path, root), new URL(path, output), {
-    recursive: true,
-    filter: isPublicFile,
-  });
+// A manual build can overlap a Wrangler rebuild. Only swap in a finished copy.
+const work = mkdtempSync(join(root, '.site-build-'));
+const next = join(work, 'next');
+try {
+  mkdirSync(next);
+  for (const path of publicPaths) {
+    cpSync(join(root, path), join(next, path), { recursive: true, filter: isPublicFile });
+  }
+  try {
+    renameSync(output, join(work, 'previous'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  try {
+    renameSync(next, output);
+  } catch (error) {
+    // Another build finished between the two renames.
+    if (!['EEXIST', 'ENOTEMPTY'].includes(error.code)) throw error;
+  }
+} finally {
+  rmSync(work, { recursive: true, force: true });
 }

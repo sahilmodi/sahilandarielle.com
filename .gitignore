@@ -2,6 +2,7 @@
 CLAUDE.md
 .claude/
 /.wrangler/
+/.site-build-*/
 /dist/
 /node_modules/
 *.csv
