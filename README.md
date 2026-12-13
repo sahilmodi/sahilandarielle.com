@@ -2,6 +2,8 @@
 
 [The site](https://sahilandarielle.com/) is a static homepage and wedding archive. The [Two Spoons](https://recipes.sahilandarielle.com/) cookbook runs separately and keeps its own sign-in.
 
+The homepage lives in `index.html` and `assets/css/home.css`. Its four links work without JavaScript. `assets/js/home.js` adds photo navigation with buttons, arrow keys and swipes. The event pages use their own styles and scripts.
+
 ## Preview
 
 Use Node.js 22 or newer. Run `npx wrangler dev` to build and serve the site locally with Cloudflare's URL handling. For a static copy, run `node scripts/build-site.mjs` and serve `dist/`. Edit the source files, since the build replaces `dist/`.
