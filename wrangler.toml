@@ -1,0 +1,10 @@
+name = "sahilandarielle-com"
+compatibility_date = "2026-12-08"
+
+[build]
+command = "node scripts/build-site.mjs"
+watch_dir = ["index.html", "assets", "images", "engagement", "save-the-date", "wedding", "rsvp"]
+
+[assets]
+directory = "./dist"
+html_handling = "auto-trailing-slash"
