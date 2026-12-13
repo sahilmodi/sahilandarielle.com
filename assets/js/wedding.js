@@ -269,6 +269,8 @@ document.addEventListener('DOMContentLoaded', function() {
 // Carousel Modal
 document.addEventListener('DOMContentLoaded', function() {
 	const carouselModal = document.getElementById('carousel-modal');
+	if (!carouselModal) return; // Save the Date shares this script without the outfit carousel.
+
 	const closeModalBtn = document.querySelector('.close-carousel-modal');
 	const modalImagesContainer = document.querySelector('.modal-carousel-images');
 	const modalTrack = document.querySelector('.modal-carousel-track');
