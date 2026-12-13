@@ -1,10 +1,13 @@
 name = "sahilandarielle-com"
+main = "./worker.mjs"
 compatibility_date = "2026-12-08"
 
 [build]
 command = "node scripts/build-site.mjs"
-watch_dir = ["index.html", "assets", "images", "engagement", "save-the-date", "wedding", "rsvp"]
+watch_dir = ["index.html", "assets", "images", "engagement", "save-the-date", "wedding", "rsvp", "worker.mjs"]
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/mcp", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/mcp"]
 html_handling = "auto-trailing-slash"
